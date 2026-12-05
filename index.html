@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D12">
+  <title>Демо-сайт автоуслуг</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top dismissible demo banner (shown when isDemo !== false) -->
+  <div class="demo-bar" id="demoBar" role="region" aria-label="Demo banner" hidden>
+    <div class="container demo-bar__inner">
+      <div class="demo-bar__content">
+        <span class="demo-bar__dot" aria-hidden="true"></span>
+        <span class="demo-bar__text" id="demoBannerText"></span>
+      </div>
+      <div class="demo-bar__actions">
+        <a class="demo-bar__contact" id="demoBarContact" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" class="demo-bar__close" id="demoBarClose" aria-label="Закрыть баннер">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphism Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#top" class="site-header__brand" id="headerBrand"></a>
+
+      <nav class="site-header__nav" aria-label="Навигация">
+        <a href="#specialization" class="site-header__link" id="navSpec"></a>
+        <a href="#process-gallery" class="site-header__link" id="navWorks"></a>
+        <a href="#faq" class="site-header__link" id="navFaq"></a>
+        <a href="#order" class="site-header__link" id="navOrder"></a>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="lang-switch" id="headerLangSwitch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-switch__btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" class="lang-switch__btn" data-lang="kz" aria-pressed="false">KZ</button>
+        </div>
+        <a href="#order" class="btn-mini" id="headerCalcBtn"></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap" id="top">
+    <!-- BLOCK 1: HERO (55% / 45% on desktop) -->
+    <section class="section hero-section" aria-labelledby="heroName">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="badge badge--accent" id="heroCategory"></span>
+            <span class="badge badge--rating" id="heroRatingBadge">
+              <svg class="badge__star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.45l-5.87 3.09 1.12-6.53L2.51 9.39l6.56-.95L12 2.5z"/>
+              </svg>
+              <span id="heroRating"></span>
+            </span>
+          </div>
+
+          <h1 class="hero-title" id="heroName"></h1>
+
+          <div class="hero-meta-list">
+            <div class="hero-meta-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span id="heroAddress"></span>
+            </div>
+
+            <div class="hero-meta-item" id="heroScheduleWrap" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+              <span id="heroSchedule"></span>
+            </div>
+          </div>
+
+          <p class="hero-desc" id="heroDesc"></p>
+
+          <div class="hero-cta-row">
+            <a href="#order" class="btn btn--primary" id="heroOrderBtn"></a>
+            <a href="#" class="btn btn--secondary" id="heroWhatsappBtn" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2 .9 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span id="heroWhatsappText"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="hero-visual glass-card has-fallback" id="heroVisualCard">
+          <img class="hero-visual__img" id="heroVisualImg" alt="" loading="eager">
+          <div class="hero-visual__fallback" aria-hidden="true">
+            <div class="hero-visual__grid-bg"></div>
+            <svg class="hero-visual__car" viewBox="0 0 280 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 78h16m164 0h48M40 78a18 18 0 1 0 36 0 18 18 0 1 0-36 0zm128 0a18 18 0 1 0 36 0 18 18 0 1 0-36 0z"/>
+              <path d="M24 78l4-24 34-10 38-22h76l34 22 40 10 8 24h-22"/>
+              <path d="M68 44h136"/>
+              <path d="M132 22v22"/>
+            </svg>
+          </div>
+          <div class="hero-visual__caption">
+            <span class="hero-visual__dot" aria-hidden="true"></span>
+            <span id="heroVisualLabel"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: SPECIALIZATION (Bento Grid) -->
+    <section class="section" id="specialization" aria-labelledby="specTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="specTitle"></h2>
+          <p class="section-subtitle" id="specSubtitle"></p>
+        </div>
+        <div class="bento-grid" id="bentoGrid"></div>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: WORK STAGES & GALLERY -->
+    <section class="section" id="process-gallery" aria-labelledby="processTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="processTitle"></h2>
+          <p class="section-subtitle" id="processSubtitle"></p>
+        </div>
+
+        <ol class="stages-grid" id="stagesGrid"></ol>
+
+        <div class="gallery-wrap" id="galleryWrap">
+          <div class="gallery-head">
+            <h3 class="gallery-title" id="galleryTitle"></h3>
+            <p class="gallery-subtitle" id="gallerySubtitle"></p>
+          </div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: FAQ (2 columns on desktop) -->
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="container faq-layout">
+        <div class="faq-intro glass-card">
+          <h2 class="section-title" id="faqTitle"></h2>
+          <p class="faq-intro__text" id="faqIntroText"></p>
+          <a href="#" class="btn btn--secondary btn--full" id="faqWhatsappBtn" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2 .9 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            <span id="faqWhatsappText"></span>
+          </a>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: ORDER FORM & WHATSAPP SUMMARY (60% / 40% on desktop) -->
+    <section class="section" id="order" aria-labelledby="orderTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="orderTitle"></h2>
+          <p class="section-subtitle" id="orderSubtitle"></p>
+        </div>
+
+        <div class="order-layout">
+          <!-- Left 60%: Steps 1-3 -->
+          <div class="order-steps">
+            <div class="glass-card step-card" id="step1Section">
+              <h3 class="step-card__title" id="step1Title"></h3>
+              <div class="body-grid" id="bodyGrid" role="radiogroup" aria-labelledby="step1Title"></div>
+            </div>
+
+            <div class="glass-card step-card" id="step2Section">
+              <div class="step-card__header">
+                <h3 class="step-card__title" id="step2Title"></h3>
+                <p class="step-card__hint" id="serviceHint" role="alert" hidden></p>
+              </div>
+              <div class="services-grid" id="servicesList"></div>
+            </div>
+
+            <div class="glass-card step-card" id="step3Section">
+              <h3 class="step-card__title" id="step3Title"></h3>
+              <div class="time-grid" id="timeGrid" role="group" aria-labelledby="step3Title"></div>
+
+              <div class="car-input-wrap">
+                <label class="visually-hidden" for="carModelInput" id="carModelLabel"></label>
+                <input
+                  type="text"
+                  id="carModelInput"
+                  class="car-input"
+                  autocomplete="off"
+                  maxlength="80"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 40%: Sticky Live Summary -->
+          <aside class="order-summary glass-card" aria-labelledby="summaryTitle">
+            <div class="order-summary__head">
+              <h3 class="order-summary__title" id="summaryTitle"></h3>
+              <span class="order-summary__studio" id="summaryStudio"></span>
+            </div>
+
+            <dl class="summary-rows">
+              <div class="summary-row">
+                <dt id="summaryBodyLabel"></dt>
+                <dd id="summaryBodyValue"></dd>
+              </div>
+              <div class="summary-row">
+                <dt id="summaryCarLabel"></dt>
+                <dd id="summaryCarValue"></dd>
+              </div>
+              <div class="summary-row">
+                <dt id="summaryTimeLabel"></dt>
+                <dd id="summaryTimeValue"></dd>
+              </div>
+              <div class="summary-row summary-row--services">
+                <dt id="summaryServicesLabel"></dt>
+                <dd id="summaryServicesValue"></dd>
+              </div>
+            </dl>
+
+            <div class="summary-total" id="summaryTotalRow" hidden>
+              <span class="summary-total__text" id="summaryTotalText"></span>
+            </div>
+
+            <p class="order-summary__hint" id="summaryHint" hidden></p>
+
+            <button type="button" class="whatsapp-btn" id="whatsappBtn">
+              <svg class="whatsapp-btn__icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2 .9 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span id="whatsappBtnText"></span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BLOCK 6: CONTACTS & FOOTER -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-card glass-card">
+        <div class="footer-card__info">
+          <span class="footer-card__eyebrow" id="footerTitle"></span>
+          <h2 class="footer-card__name" id="footerName"></h2>
+          <p class="footer-card__meta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span id="footerAddress"></span>
+          </p>
+          <p class="footer-card__meta" id="footerScheduleWrap" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+            <span id="footerSchedule"></span>
+          </p>
+        </div>
+
+        <div class="footer-card__actions">
+          <a class="btn btn--ghost" id="footer2gisLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span id="footer2gisLabel"></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7"/>
+              <path d="M7 7h10v10"/>
+            </svg>
+          </a>
+
+          <a class="btn btn--ghost" id="footerInstagramLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span>Instagram</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7"/>
+              <path d="M7 7h10v10"/>
+            </svg>
+          </a>
+
+          <a class="btn btn--whatsapp-sm" id="footerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2 .9 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            <span id="footerWhatsappText"></span>
+          </a>
+
+          <div class="lang-switch" id="footerLangSwitch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-switch__btn is-active" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" class="lang-switch__btn" data-lang="kz" aria-pressed="false">KZ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox__dialog">
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Закрыть">×</button>
+      <img class="lightbox__img" id="lightboxImg" src="" alt="">
+      <p class="lightbox__caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
